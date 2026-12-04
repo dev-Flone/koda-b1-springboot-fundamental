@@ -8,12 +8,12 @@ import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 import jakarta.validation.constraints.Positive;
 
-public record Product(
+public record Tickets(
         @Positive(message = "Product ID must be positive") long id,
 
-        @NotBlank(message = "Product name is required") String name,
+        @NotBlank(message = "Product name is required") String eventName,
 
         @DecimalMin(value = "0.0", inclusive = false) @NotNull(message = "Product price is required") BigDecimal price,
 
-        @Min(value = 0, message = "Product stock is required") int stock) {
+        @Min(value = 0, message = "Product stock is required") int availableStock) {
 }

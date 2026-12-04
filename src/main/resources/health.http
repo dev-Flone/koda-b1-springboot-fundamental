@@ -16,5 +16,9 @@ GET {{baseUrl}}/actuator/info
 GET {{baseUrl}}/actuator/prometheus
 
 ###
-GET {{baseUrl}}/api/products/1
+GET {{baseUrl}}/api/tickets/3
+Accept: application/json
+
+###
+GET {{baseUrl}}/api/tickets
 Accept: application/json
