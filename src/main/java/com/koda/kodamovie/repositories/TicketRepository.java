@@ -11,7 +11,7 @@ import com.koda.kodamovie.models.Tickets;
 public interface TicketRepository {
     Optional<Tickets> findById(long id);
 
-    List<Tickets> getAll();
+    List<Tickets> findAll();
 
-    boolean insertIfAbsent(Tickets product);
+    Tickets save(Tickets ticket);
 }

@@ -5,6 +5,7 @@ import java.util.Optional;
 
 import org.springframework.stereotype.Service;
 
+import com.koda.kodamovie.dtos.CreateTicketRequest;
 import com.koda.kodamovie.models.Tickets;
 import com.koda.kodamovie.repositories.TicketRepository;
 
@@ -22,7 +23,13 @@ public class TicketService {
         return repository.findById(id);
     }
 
-    public List<Tickets> getAll() {
-        return repository.getAll();
+    public List<Tickets> findAll() {
+        return repository.findAll();
+    }
+
+    public Tickets save(CreateTicketRequest request) {
+        Tickets newTicket = new Tickets(0L, request.eventName(), request.price(), request.availableStock());
+
+        return repository.save(newTicket);
     }
 }
